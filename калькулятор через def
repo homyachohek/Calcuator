@@ -1,0 +1,47 @@
+def slozenie(number1, number2):
+    return number1 + number2
+
+def vichetanie(number1, number2):
+    return number1 - number2
+
+def umnozenie(number1, number2):
+    return number1 * number2
+
+def delenie(number1, number2):
+    if number2 == 0:
+        return "На 0 делить нельзя!"
+    else:
+        return number1 / number2
+
+while True:
+    try:
+        number1 = int(input("Введите первое число которое хотите посчитать: "))
+        number2 = int(input("Введите второе число которое хотите посчитать: "))
+
+        print("Есть 4 действия:\n"
+              "1. Сложение: + |\n"
+              "2. Вычитание: - |\n"
+              "3. Умножение: * |\n"
+              "4. Деление: / |")
+
+        number3 = input("Введите действие которое хотите сделать: ")
+
+        if number3 == "+":
+            results = slozenie(number1, number2)
+        elif number3 == "-":
+            results = vichetanie(number1, number2)
+        elif number3 == "*":
+            results = umnozenie(number1, number2)
+        elif number3 == "/":
+            results = delenie(number1, number2)
+        else:
+            results = "Ошибка: такого действия нет!"
+
+        print("Результат:", results)
+
+    except ValueError:
+        print("Ошибка: нужно вводить только целые числа!")
+
+    again = input("Хотите посчитать ещё? (да/нет): ")
+    if again.lower() != "да":
+        break
